@@ -1,0 +1,35 @@
+# Library Management System (LMS) in C
+# niteeshram.v | v26ce3v2
+
+CC = gcc
+CFLAGS = -std=c11 -Wall -Wextra -g
+BIN = lms
+OBJS = main.o book.o issue.o file_io.o
+
+all: $(BIN)
+
+$(BIN): $(OBJS)
+	$(CC) $(CFLAGS) -o $(BIN) $(OBJS)
+
+main.o: main.c lms.h
+	$(CC) $(CFLAGS) -c main.c -o main.o
+
+book.o: book.c lms.h
+	$(CC) $(CFLAGS) -c book.c -o book.o
+
+issue.o: issue.c lms.h
+	$(CC) $(CFLAGS) -c issue.c -o issue.o
+
+file_io.o: file_io.c lms.h
+	$(CC) $(CFLAGS) -c file_io.c -o file_io.o
+
+run: $(BIN)
+	./$(BIN)
+
+clean:
+	rm -f $(OBJS) $(BIN)
+
+distclean: clean
+	rm -f books.dat issues.dat
+
+.PHONY: all run clean distclean
